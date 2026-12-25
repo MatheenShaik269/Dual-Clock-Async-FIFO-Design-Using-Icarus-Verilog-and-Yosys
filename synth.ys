@@ -1,0 +1,26 @@
+read_verilog async_fifo.v
+
+hierarchy -check -top async_fifo
+
+proc
+opt
+fsm
+opt
+memory
+opt
+
+techmap
+opt
+
+dfflibmap -liberty /home/matheen_shaik/sky130.lib
+abc -liberty /home/matheen_shaik/sky130.lib
+
+clean
+check
+
+stat -liberty /home/matheen_shaik/sky130.lib
+
+select -module async_fifo
+show -format dot -prefix async_fifo
+
+write_verilog async_fifo_netlist.v
